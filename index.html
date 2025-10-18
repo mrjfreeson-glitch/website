@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Anniversary — Countdown</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe6f0;
+      --accent:#ff7ab6;
+      --accent-dark:#e84a9b;
+      --muted:#7a5a66;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(160deg,var(--bg1),var(--bg2));
+      color: #3b2230;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      border-radius:20px;
+      box-shadow: 0 10px 30px rgba(200,110,160,0.12);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:0;
+    }
+
+    /* left: hero */
+    .hero{
+      padding:42px 48px;
+      position:relative;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;
+      box-shadow: 0 6px 18px rgba(232,74,155,0.18);
+    }
+    h1{
+      font-family: 'Dancing Script', cursive;
+      font-size:44px;margin:18px 0 6px;color:#8b2a4a;
+      letter-spacing:0.6px;
+    }
+    .subtitle{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+    .countdown{
+      display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;
+    }
+    .timebox{
+      background:var(--card);
+      min-width:110px;padding:18px;border-radius:14px;text-align:center;box-shadow:0 6px 18px rgba(150,80,120,0.06);
+    }
+    .timebox strong{display:block;font-size:28px;color:var(--accent-dark)}
+    .timebox span{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+
+    .note{margin-top:18px;color:var(--muted);font-size:14px}
+
+    /* right: gallery */
+    .side{
+      background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+      padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:flex-start;
+    }
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .photo{border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(150,80,120,0.06);}
+    .photo img{display:block;width:100%;height:100%;object-fit:cover;display:block}
+
+    .message{
+      margin-top:auto;padding:12px;border-radius:12px;background:var(--glass);backdrop-filter: blur(6px);
+      text-align:center;font-size:14px;color:#6a3b45
+    }
+
+    .cta{display:flex;gap:10px;margin-top:12px}
+    .btn{flex:1;padding:11px 14px;border-radius:12px;border:0;font-weight:600;cursor:pointer}
+    .btn--pink{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white}
+    .btn--ghost{background:transparent;border:1px solid rgba(120,60,90,0.08);color:var(--accent-dark)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr;max-width:720px}
+      .side{order:2}
+    }
+    @media (max-width:460px){
+      h1{font-size:34px}
+      .timebox{min-width:86px;padding:12px}
+    }
+
+    /* little hearts animation */
+    .hearts{position:absolute;right:-40px;top:-40px;pointer-events:none}
+    .hearts i{position:absolute;opacity:0.8;font-size:22px;color:var(--accent);transform:rotate(-20deg);animation:float 6s linear infinite}
+    .hearts i:nth-child(2){left:24px;top:26px;font-size:16px;animation-duration:5s}
+    .hearts i:nth-child(3){left:70px;top:70px;font-size:18px;animation-duration:7s}
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-label="Anniversary landing">
+    <section class="hero">
+      <div class="brand">
+        <div class="logo">❤</div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);">Made with care for</div>
+          <div style="font-weight:700;color:#6a2235">Prateek and Anshika's Anniversary</div>
+        </div>
+      </div>
+
+      <h1>Happy Anniversary</h1>
+      <p class="subtitle">Counting down to a special day — 19th October 2025</p>
+
+      <div class="countdown" id="countdown">
+        <div class="timebox" aria-live="polite">
+          <strong id="days">0</strong>
+          <span>Days</span>
+        </div>
+        <div class="timebox">
+          <strong id="hours">0</strong>
+          <span>Hours</span>
+        </div>
+        <div class="timebox">
+          <strong id="minutes">0</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="timebox">
+          <strong id="seconds">0</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+
+      <p class="note"><b>Message from Pratik:</b>You are my forever and always.
+I fall more in love with you with each passing day. Every year with you is a blessing💗</p>
+
+      <div class="cta">
+        <button class="btn btn--pink" onclick="openGallery()">View Gallery</button>
+        <button class="btn btn--ghost" onclick="shareLink()">Share</button>
+      </div>
+
+      <div class="hearts" aria-hidden="true">
+        <i>❤</i><i>❤</i><i>❤</i>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="gallery">
+        <div class="photo"><img src="./assets/images/img1.jpeg" alt="couple photo 1"></div>
+        <div class="photo"><img src="./assets/images/img2.jpeg" alt="couple photo 2"></div>
+        <div class="photo"><img src="./assets/images/img3.jpeg" alt="couple photo 3"></div>
+        <div class="photo"><img src="./assets/images/img4.jpeg" alt="couple photo 4"></div>
+      </div>
+
+      <div class="message">
+        <div style="font-family:'Dancing Script',cursive;font-size:20px;">For the two of you</div>
+        <div style="font-size:13px;margin-top:6px;color:var(--muted)">A little page to celebrate the day and the days to come.</div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Countdown target: 19 October 2025 00:00 IST (Asia/Kolkata)
+    const target = new Date('2025-10-19T00:00:00+05:30');
+
+    function updateCountdown(){
+      const now = new Date();
+      let diff = Math.max(0, target - now);
+
+      const sec = Math.floor((diff/1000) % 60);
+      const min = Math.floor((diff/1000/60) % 60);
+      const hr  = Math.floor((diff/1000/60/60) % 24);
+      const days = Math.floor(diff/1000/60/60/24);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hr).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(min).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(sec).padStart(2,'0');
+
+      if(diff === 0){
+        clearInterval(timer);
+        document.querySelector('.subtitle').textContent = 'Happy Anniversary!';
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Small helpers
+    function openGallery(){
+      // basic lightbox: open first image in new tab for simplicity
+      const src = document.querySelector('.photo img').src;
+      window.open(src, '_blank');
+    }
+    function shareLink(){
+      const url = window.location.href;
+      if(navigator.share){
+        navigator.share({title:'Happy Anniversary',text:'Counting down to a special day',url});
+      } else {
+        navigator.clipboard.writeText(url).then(()=> alert('Link copied to clipboard'))
+      }
+    }
+  </script>
+</body>
+</html>
